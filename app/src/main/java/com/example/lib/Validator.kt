@@ -31,7 +31,7 @@ object Validator {
         if (trimmed.isEmpty()) {
             return ValidationResult(
                 isValid = false,
-                message = "هنوز ادویه‌ای ننوشته‌ای.",
+                message = "هنوز جمله‌ای ننوشته‌ای.",
                 wordCount = 0,
                 charCount = 0,
             )
@@ -40,7 +40,7 @@ object Validator {
         if (chars > 140) {
             return ValidationResult(
                 isValid = false,
-                message = "متن خیلی طولانی است: ${FaUtils.toFaNumber(chars)} حرف، حداکثر ۱۴۰ حرف.",
+                message = "جمله بیش از حد بلند است: ${FaUtils.toFaNumber(chars)} نویسه؛ حداکثر ۱۴۰ نویسه مجاز است.",
                 wordCount = words,
                 charCount = chars,
             )
@@ -51,14 +51,14 @@ object Validator {
                 if (words <= 6) {
                     ValidationResult(
                         isValid = true,
-                        message = "کاملاً مجاز: ${FaUtils.toFaNumber(words)} از ۶ کلمه.",
+                        message = "درسته: ${FaUtils.toFaNumber(words)} از حداکثر ۶ کلمه.",
                         wordCount = words,
                         charCount = chars,
                     )
                 } else {
                     ValidationResult(
                         isValid = false,
-                        message = "کلمهٔ بیشتری ندارد: ${FaUtils.toFaNumber(words)} کلمه، حداکثر ۶.",
+                        message = "جمله حداکثر ۶ کلمه می‌تواند داشته باشد؛ جملهٔ تو ${FaUtils.toFaNumber(words)} کلمه دارد.",
                         wordCount = words,
                         charCount = chars,
                     )
@@ -69,14 +69,14 @@ object Validator {
                 if (words <= 4) {
                     ValidationResult(
                         isValid = true,
-                        message = "عالی! دقیقاً در حدِ مجاز: ${FaUtils.toFaNumber(words)} از ۴ کلمه.",
+                        message = "درسته: ${FaUtils.toFaNumber(words)} از حداکثر ۴ کلمه.",
                         wordCount = words,
                         charCount = chars,
                     )
                 } else {
                     ValidationResult(
                         isValid = false,
-                        message = "کلمهٔ بیشتری ندارد: ${FaUtils.toFaNumber(words)} کلمه، حداکثر ۴.",
+                        message = "جمله حداکثر ۴ کلمه می‌تواند داشته باشد؛ جملهٔ تو ${FaUtils.toFaNumber(words)} کلمه دارد.",
                         wordCount = words,
                         charCount = chars,
                     )
@@ -85,7 +85,7 @@ object Validator {
 
             ConstraintType.HAS_COLOR -> {
                 if (containsColor(trimmed)) {
-                    ValidationResult(true, "عالی! رنگِ ادویه تشخیص داده شد.", words, chars)
+                    ValidationResult(true, "درسته؛ نام رنگ در جمله پیدا شد.", words, chars)
                 } else {
                     ValidationResult(false, "باید نام یک رنگ (مثلاً سیاه، آبی، قرمز یا زرد) بیاید.", words, chars)
                 }
@@ -93,7 +93,7 @@ object Validator {
 
             ConstraintType.HAS_NUMBER -> {
                 if (containsNumber(trimmed)) {
-                    ValidationResult(true, "عالی! عددِ مورد نظر در متن هست.", words, chars)
+                    ValidationResult(true, "درسته؛ عدد در جمله پیدا شد.", words, chars)
                 } else {
                     ValidationResult(false, "باید یک عدد (با رقم مثل ۳ یا حروف مثل سه) داشته باشد.", words, chars)
                 }
@@ -101,7 +101,7 @@ object Validator {
 
             ConstraintType.HAS_ANIMAL -> {
                 if (containsAnimal(trimmed)) {
-                    ValidationResult(true, "عالی! نام حیوان پیدا شد.", words, chars)
+                    ValidationResult(true, "درسته؛ نام حیوان در جمله پیدا شد.", words, chars)
                 } else {
                     ValidationResult(false, "باید به یک حیوان (مثل گربه، کلاغ، سگ یا موش) اشاره کند.", words, chars)
                 }
@@ -109,7 +109,7 @@ object Validator {
 
             ConstraintType.STARTS_WITH_VABAAD -> {
                 if (startsWithVaBaad(trimmed)) {
-                    ValidationResult(true, "عالی! شروعِ درست با «و بعد...».", words, chars)
+                    ValidationResult(true, "درسته؛ جمله با «و بعد» شروع شده.", words, chars)
                 } else {
                     ValidationResult(false, "جمله باید با «و بعد» شروع شود.", words, chars)
                 }
@@ -120,13 +120,13 @@ object Validator {
                 if (foundVerb == null) {
                     ValidationResult(true, "بی‌نقص! هیچ فعلی پیدا نشد.", words, chars)
                 } else {
-                    ValidationResult(false, "فعلِ «$foundVerb» نباید باشد؛ تلگرافی بنویس.", words, chars)
+                    ValidationResult(false, "فعلِ «$foundVerb» را بردار؛ این جمله نباید فعل داشته باشد.", words, chars)
                 }
             }
 
             ConstraintType.SCIENTIFIC_TONE -> {
                 if (containsScientificTone(trimmed)) {
-                    ValidationResult(true, "عالی! حسِ دلیلِ علمی را دارد.", words, chars)
+                    ValidationResult(true, "درسته؛ جمله نشانه‌ای از استدلال علمی دارد.", words, chars)
                 } else {
                     ValidationResult(
                         false,
@@ -139,7 +139,7 @@ object Validator {
 
             ConstraintType.COLOR_OR_SOUND -> {
                 if (containsColor(trimmed) || containsSound(trimmed)) {
-                    ValidationResult(true, "عالی! نشانهٔ رنگی یا صدایی پیدا شد.", words, chars)
+                    ValidationResult(true, "درسته؛ نشانهٔ رنگ یا صدا در جمله پیدا شد.", words, chars)
                 } else {
                     ValidationResult(
                         false,

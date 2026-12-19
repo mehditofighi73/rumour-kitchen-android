@@ -4,21 +4,13 @@ import com.example.data.ConstraintsData
 import com.example.data.RolesData
 import com.example.data.RumorsData
 import com.example.model.Constraint
+import com.example.model.ConstraintType
 import com.example.model.DishMenu
 
 object Generator {
 
     fun generateBaseRumor(rng: SeededRng): String {
-        val pattern = rng.pick(RumorsData.patterns)
-        val person = rng.pick(RumorsData.people)
-        val place = rng.pick(RumorsData.places)
-        val action = rng.pick(RumorsData.actions)
-        val result = rng.pick(RumorsData.results)
-        return pattern
-            .replace("{شخص}", person)
-            .replace("{مکان}", place)
-            .replace("{کنش}", action)
-            .replace("{نتیجه}", result)
+        return rng.pick(RumorsData.baseRumors)
     }
 
     fun generateConstraint(rng: SeededRng, maxDifficulty: Int = 3): Constraint {
@@ -47,8 +39,14 @@ object Generator {
         )
     }
 
-    fun generateSuggestedIngredients(rng: SeededRng, count: Int = 6): List<String> {
-        return rng.pickDistinct(RumorsData.suggestedIngredients, count)
+    fun generateSuggestedIngredients(
+        rng: SeededRng,
+        constraintType: ConstraintType,
+        count: Int = 6,
+    ): List<String> {
+        val suggestions = RumorsData.suggestedIngredientsByConstraint[constraintType]
+            ?: error("No suggestions configured for constraint: $constraintType")
+        return rng.pickDistinct(suggestions, count)
     }
 
     fun generateDefaultPlayerNames(count: Int, seed: Long): List<String> {

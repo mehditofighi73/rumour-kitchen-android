@@ -15,19 +15,19 @@ enum class Screen {
 
 enum class VotePhase(val title: String, val subtitle: String, val badge: String) {
     BELIEVED(
-        title = "کدام را باور کردی؟",
-        subtitle = "به ادویه‌ای رأی بده که از همه واقعی‌تر به نظر رسید.",
-        badge = "باور کردم",
+        title = "باورپذیرترین جمله کدام است؟",
+        subtitle = "جمله‌ای را انتخاب کن که به‌نظرت واقعی‌تر بود.",
+        badge = "باورپذیرترین",
     ),
     LIE(
-        title = "کدام دروغ بود؟",
-        subtitle = "حدس بزن کدام ادویه کارِ ادویه‌گرِ خرابکار است!",
-        badge = "دروغ بود",
+        title = "کدام جمله ساختگی است؟",
+        subtitle = "حدس بزن خرابکار کدام جمله را نوشته است.",
+        badge = "ساختگی",
     ),
     BEST(
-        title = "بهترین ادویه؟",
-        subtitle = "خلاقانه‌ترین و خوشمزه‌ترین جزئیِ این دور را انتخاب کن.",
-        badge = "بهترین ادویه",
+        title = "بهترین جملهٔ این دور کدام است؟",
+        subtitle = "خلاقانه‌ترین جمله را انتخاب کن؛ رأی تو ۳ امتیاز دارد.",
+        badge = "بهترین جمله",
     ),
 }
 
@@ -97,7 +97,6 @@ data class Round(
     val baseRumor: String,
     val constraint: Constraint,
     val secretSaboteurId: String? = null,
-    val secretWitnessId: String? = null,
     val dealIndex: Int = 0,
     val dealRoleVisible: Boolean = false,
     val cookIndex: Int = 0,

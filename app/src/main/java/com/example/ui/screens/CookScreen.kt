@@ -159,7 +159,7 @@ fun CookScreen(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = if (secondsLeft == 0) "زمان تمام شد؛ سریع‌ترین ادویه را سرو کن!" else "ادویهٔ تازه را به شایعه اضافه کن.",
+                            text = if (secondsLeft == 0) "زمان تمام شد؛ جمله‌ات را ثبت کن." else "طبق نقشت، یک جمله به شایعه اضافه کن.",
                             style = MaterialTheme.typography.bodySmall,
                             color = if (secondsLeft <= 10) ChiliError else WarmMuted,
                         )
@@ -176,7 +176,7 @@ fun CookScreen(
                 padding = 12.dp,
             ) {
                 Text(
-                    text = "شایعه: ${round.baseRumor}",
+                    text = "شایعهٔ اصلی: ${round.baseRumor}",
                     style = MaterialTheme.typography.bodySmall,
                     color = CreamText,
                 )
@@ -190,7 +190,7 @@ fun CookScreen(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "قانون: ${round.constraint.title}",
+                        text = "قانون جمله: ${round.constraint.title}",
                         style = MaterialTheme.typography.labelMedium,
                         color = SaffronAmber,
                     )
@@ -201,7 +201,7 @@ fun CookScreen(
             if (round.ingredients.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "ادویه‌های تا این لحظه (${FaUtils.toFaNumber(round.ingredients.size)})",
+                        text = "جمله‌هایی که تا این لحظه نوشته شده (${FaUtils.toFaNumber(round.ingredients.size)})",
                         style = MaterialTheme.typography.labelLarge,
                         color = WarmMuted,
                     )
@@ -250,7 +250,7 @@ fun CookScreen(
                     .testTag("ingredient_input"),
                 minLines = 3,
                 maxLines = 5,
-                label = { Text("ادویهٔ تو (جزئیِ تازه)") },
+                label = { Text("جملهٔ تو برای ادامهٔ داستان") },
                 placeholder = { Text(round.constraint.hint) },
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -326,7 +326,7 @@ fun CookScreen(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "پیشنهاد سریع (قابل ویرایش):",
+                        text = "پیشنهاد جمله (قابل ویرایش):",
                         style = MaterialTheme.typography.labelMedium,
                         color = WarmMuted,
                     )
@@ -360,7 +360,7 @@ fun CookScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             PrimaryKitchenButton(
-                text = "سرو شد!",
+                text = "ثبت جمله",
                 icon = Icons.Rounded.Restaurant,
                 enabled = validation.isValid,
                 onClick = {

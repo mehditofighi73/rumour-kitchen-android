@@ -27,7 +27,7 @@ class ValidatorTest {
 
         val fail = Validator.validate("یک دو سه چهار پنج شش هفت", constraint(ConstraintType.MAX_SIX_WORDS))
         assertFalse(fail.isValid)
-        assertTrue("Got: ${fail.message}", fail.message.contains("۷ کلمه، حداکثر ۶"))
+        assertTrue("Got: ${fail.message}", fail.message.contains("حداکثر ۶ کلمه"))
     }
 
     @Test

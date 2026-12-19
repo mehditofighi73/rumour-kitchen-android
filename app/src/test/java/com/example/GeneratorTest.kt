@@ -1,7 +1,10 @@
 package com.example
 
+import com.example.data.ConstraintsData
+import com.example.data.RumorsData
 import com.example.lib.Generator
 import com.example.lib.SeededRng
+import com.example.lib.Validator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -16,6 +19,7 @@ class GeneratorTest {
             val rumor = Generator.generateBaseRumor(rng)
             assertTrue("Rumor should be non-blank", rumor.isNotBlank())
             assertFalse("Unresolved placeholder in: $rumor", rumor.contains("{") || rumor.contains("}"))
+            assertTrue("Rumor should come from the readable story bank: $rumor", rumor in RumorsData.baseRumors)
             assertTrue("Rumor should end with period: $rumor", rumor.endsWith("."))
         }
     }
@@ -32,11 +36,26 @@ class GeneratorTest {
     }
 
     @Test
-    fun `20 consecutive games with different seeds produce rich variety`() {
+    fun `20 consecutive games with different seeds produce varied rumors`() {
         val rumors = (1..20).map { i ->
             Generator.generateBaseRumor(SeededRng(i * 7919L))
         }.toSet()
-        assertTrue("Expected high variety across 20 games, got ${rumors.size}", rumors.size >= 15)
+        assertTrue("Expected varied rumors across 20 games, got ${rumors.size}", rumors.size >= 10)
+    }
+
+    @Test
+    fun `suggested sentences satisfy the rule for the round`() {
+        ConstraintsData.allConstraints.forEach { constraint ->
+            val suggestions = Generator.generateSuggestedIngredients(
+                rng = SeededRng(constraint.id.hashCode().toLong()),
+                constraintType = constraint.type,
+            )
+            assertEquals(6, suggestions.size)
+            assertTrue(
+                "Suggestions should satisfy ${constraint.type}",
+                suggestions.all { Validator.validate(it, constraint).isValid },
+            )
+        }
     }
 
     @Test

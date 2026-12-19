@@ -2,11 +2,13 @@ package com.example
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.example.lib.GameStateCodec
 import com.example.lib.GameStorage
 import com.example.model.GameState
 import com.example.model.Screen
 import com.example.store.GameAction
 import com.example.store.GameReducer
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -45,6 +47,12 @@ class PersistenceRobolectricTest {
         assertEquals(1, restored.round!!.ingredients.size)
         assertEquals("گربه سیاه پشت در", restored.round!!.ingredients.first().text)
         assertEquals(state.round!!.seed, restored.round!!.seed)
+
+        val legacyJson = JSONObject(GameStateCodec.encode(state))
+        legacyJson.getJSONObject("round").put("secretWitnessId", "p_2")
+        val restoredLegacy = GameStateCodec.decode(legacyJson.toString())
+        assertNotNull(restoredLegacy)
+        assertEquals(state.round!!.baseRumor, restoredLegacy!!.round!!.baseRumor)
 
         // Sound toggle persistence
         assertTrue(storage.isSoundEnabled())

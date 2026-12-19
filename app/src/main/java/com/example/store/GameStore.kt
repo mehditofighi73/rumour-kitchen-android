@@ -141,12 +141,11 @@ object GameReducer {
         val rng = SeededRng(roundSeed)
         val baseRumor = Generator.generateBaseRumor(rng)
         val constraint = Generator.generateConstraint(rng)
-        val suggested = Generator.generateSuggestedIngredients(rng, 6)
+        val suggested = Generator.generateSuggestedIngredients(rng, constraint.type, 6)
         val menu = Generator.generateDishMenu(rng, nowMs)
 
         val shuffledIds = rng.shuffle(players.map { it.id })
         val saboteurId = shuffledIds.firstOrNull()
-        val witnessId = shuffledIds.getOrNull(1)
 
         return Round(
             index = roundIndex,
@@ -154,7 +153,6 @@ object GameReducer {
             baseRumor = baseRumor,
             constraint = constraint,
             secretSaboteurId = saboteurId,
-            secretWitnessId = witnessId,
             dealIndex = 0,
             dealRoleVisible = false,
             cookIndex = 0,
@@ -343,6 +341,8 @@ object GameReducer {
 
             GameAction.AdvanceVoteOrReveal -> {
                 val round = state.round ?: return state
+                if (state.screen != Screen.VOTE) return state
+                if (state.players.any { !hasVotedInPhase(round.ingredients, it.id, round.votePhase) }) return state
                 when (round.votePhase) {
                     VotePhase.BELIEVED -> state.copy(
                         round = round.copy(

@@ -61,7 +61,7 @@ fun BaseScreen(
     }
 
     ScreenScaffold(
-        title = "پایهٔ شایعه",
+        title = "شایعهٔ اصلی",
         soundEnabled = soundEnabled,
         onToggleSound = onToggleSound,
         onOpenHelp = onOpenHelp,
@@ -78,7 +78,7 @@ fun BaseScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = "همه با صدای بلند بخوانید!",
+                text = "این شایعه، آغاز داستان این دور است.",
                 style = MaterialTheme.typography.titleMedium,
                 color = SaffronAmber,
             )
@@ -137,7 +137,7 @@ fun BaseScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "قانونِ اجباریِ این دور (سطح: $difficultyLabel)",
+                            text = "قانونِ جملهٔ این دور (سطح: $difficultyLabel)",
                             style = MaterialTheme.typography.labelMedium,
                             color = BurntCopper,
                         )
@@ -161,7 +161,7 @@ fun BaseScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             PrimaryKitchenButton(
-                text = "شروعِ پخت",
+                text = "شروع نوشتن جمله‌ها",
                 icon = Icons.Rounded.LocalFireDepartment,
                 onClick = onStartCooking,
                 testTag = "start_cooking_button",
