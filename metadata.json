@@ -1,0 +1,6 @@
+{
+  "name": "آشپزخانهٔ شایعات",
+  "description": "بازی گروهی فارسی و کاملاً آفلاین برای دورهمی ۳ تا ۱۲ نفره؛ شایعه بپزید، دروغ را کشف کنید و منوی امشب را بسازید.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
