@@ -38,7 +38,7 @@ jobs:
           fi
           test -x "$SDKMANAGER"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --licenses < <(yes)
           "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0"
 
       - name: Set up Gradle
