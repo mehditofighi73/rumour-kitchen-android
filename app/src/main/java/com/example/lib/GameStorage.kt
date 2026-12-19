@@ -109,7 +109,6 @@ object GameStateCodec {
         obj.put("constraintHint", r.constraint.hint)
         obj.put("constraintDifficulty", r.constraint.difficulty)
         obj.put("secretSaboteurId", r.secretSaboteurId)
-        obj.put("secretWitnessId", r.secretWitnessId)
         obj.put("dealIndex", r.dealIndex)
         obj.put("dealRoleVisible", r.dealRoleVisible)
         obj.put("cookIndex", r.cookIndex)
@@ -230,7 +229,6 @@ object GameStateCodec {
             baseRumor = obj.optString("baseRumor", ""),
             constraint = constraint,
             secretSaboteurId = if (obj.isNull("secretSaboteurId")) null else obj.optString("secretSaboteurId"),
-            secretWitnessId = if (obj.isNull("secretWitnessId")) null else obj.optString("secretWitnessId"),
             dealIndex = obj.optInt("dealIndex", 0),
             dealRoleVisible = obj.optBoolean("dealRoleVisible", false),
             cookIndex = obj.optInt("cookIndex", 0),

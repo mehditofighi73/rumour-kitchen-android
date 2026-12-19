@@ -134,7 +134,7 @@ fun MenuScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = "ادویه‌ها و اجزا به ترتیب:",
+                        text = "جمله‌هایی که به شایعه اضافه شد:",
                         style = MaterialTheme.typography.labelLarge,
                         color = StampGold,
                         modifier = Modifier.fillMaxWidth(),
@@ -188,7 +188,7 @@ fun MenuScreen(
                     Text(
                         text = "خرابکارِ دور: $saboteurName" +
                             if (bestWinner != null && bestWinner.votes.best.isNotEmpty()) {
-                                "  •  بهترین ادویه: ${playersById[bestWinner.authorId]?.name.orEmpty()}"
+                                "  •  بهترین جمله: ${playersById[bestWinner.authorId]?.name.orEmpty()}"
                             } else {
                                 ""
                             },

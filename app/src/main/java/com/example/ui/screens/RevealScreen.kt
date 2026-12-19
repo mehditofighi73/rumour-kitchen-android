@@ -111,7 +111,7 @@ fun RevealScreen(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = RolesData.SABOTEUR_TITLE,
+                                text = "خرابکار این دور",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = RecipeInkMuted,
                             )
@@ -124,9 +124,9 @@ fun RevealScreen(
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = if (round.saboteurCaught) {
-                                    "دستش رو شد! هر کسی درست حدس زد +۱ امتیاز گرفت و خرابکار -۱ امتیاز."
+                                    "جملهٔ ساختگی پیدا شد؛ هرکس درست حدس زد ۱ امتیاز گرفت و خرابکار ۱ امتیاز از دست داد."
                                 } else {
-                                    "هیچ‌کس نتوانست دروغش را بفهمد! +۲ امتیاز اضافه برای خرابکار."
+                                    "کسی جملهٔ ساختگی را پیدا نکرد؛ خرابکار ۲ امتیاز اضافه گرفت."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = RecipeInkMuted,
@@ -138,7 +138,7 @@ fun RevealScreen(
 
                 // Ingredient cards with winner stamps
                 Text(
-                    text = "مُهرِ ادویه‌های این دور",
+                    text = "جمله‌های این دور",
                     style = MaterialTheme.typography.titleMedium,
                     color = SaffronAmber,
                 )
@@ -162,7 +162,7 @@ fun RevealScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                text = "باور: ${FaUtils.toFaNumber(ing.votes.believed.size)} | دروغ: ${FaUtils.toFaNumber(ing.votes.lieGuessed.size)} | بهترین: ${FaUtils.toFaNumber(ing.votes.best.size)}",
+                                text = "باورپذیر: ${FaUtils.toFaNumber(ing.votes.believed.size)} | ساختگی: ${FaUtils.toFaNumber(ing.votes.lieGuessed.size)} | بهترین: ${FaUtils.toFaNumber(ing.votes.best.size)}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = RecipeInkMuted,
                             )
@@ -178,11 +178,11 @@ fun RevealScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            if (isBest) RubberStamp(text = "بهترین ادویه", color = StampGold, rotationDegrees = -2f)
-                            if (isBelieved) RubberStamp(text = "باور شد", color = StampGreen, rotationDegrees = 2f)
+                            if (isBest) RubberStamp(text = "بهترین جمله", color = StampGold, rotationDegrees = -2f)
+                            if (isBelieved) RubberStamp(text = "باورپذیرترین", color = StampGreen, rotationDegrees = 2f)
                             if (ing.isLie) {
                                 RubberStamp(
-                                    text = if (round.saboteurCaught) "دروغ لو رفت" else "دروغِ مخفی",
+                                    text = if (round.saboteurCaught) "ساختگی؛ پیدا شد" else "ساختگی؛ پیدا نشد",
                                     color = StampCrimson,
                                     rotationDegrees = -3f,
                                 )

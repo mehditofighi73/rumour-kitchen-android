@@ -55,20 +55,26 @@ class ScoringAndFlowTest {
         val pOther1 = nonSabPlayers[0]
         val pOther2 = nonSabPlayers[1]
         val otherIng1 = round.ingredients.first { it.authorId == pOther1.id }
+        val otherIng2 = round.ingredients.first { it.authorId == pOther2.id }
 
-        // Phase 1: Believed — both non-saboteurs believe otherIng1? No, pOther2 believes otherIng1 (+2), saboteur believes otherIng1 (+2)
+        // Phase 1: all players vote; two believe otherIng1 (+4).
         state = GameReducer.reduce(state, GameAction.CastVote(pOther2.id, otherIng1.id, VotePhase.BELIEVED))
         state = GameReducer.reduce(state, GameAction.CastVote(saboteurId, otherIng1.id, VotePhase.BELIEVED))
+        state = GameReducer.reduce(state, GameAction.CastVote(pOther1.id, sabIng.id, VotePhase.BELIEVED))
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal)
         assertEquals(VotePhase.LIE, state.round!!.votePhase)
 
-        // Phase 2: Lie — pOther1 catches the saboteur (+1 guesser, -1 saboteur)
+        // Phase 2: pOther1 catches the saboteur (+1 guesser, -1 saboteur).
         state = GameReducer.reduce(state, GameAction.CastVote(pOther1.id, sabIng.id, VotePhase.LIE))
+        state = GameReducer.reduce(state, GameAction.CastVote(pOther2.id, otherIng1.id, VotePhase.LIE))
+        state = GameReducer.reduce(state, GameAction.CastVote(saboteurId, otherIng1.id, VotePhase.LIE))
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal)
         assertEquals(VotePhase.BEST, state.round!!.votePhase)
 
-        // Phase 3: Best — pOther2 votes otherIng1 (+3)
+        // Phase 3: pOther2 votes otherIng1 (+3).
         state = GameReducer.reduce(state, GameAction.CastVote(pOther2.id, otherIng1.id, VotePhase.BEST))
+        state = GameReducer.reduce(state, GameAction.CastVote(pOther1.id, sabIng.id, VotePhase.BEST))
+        state = GameReducer.reduce(state, GameAction.CastVote(saboteurId, otherIng2.id, VotePhase.BEST))
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal)
 
         assertEquals(Screen.REVEAL, state.screen)
@@ -108,22 +114,63 @@ class ScoringAndFlowTest {
         state = GameReducer.reduce(state, GameAction.SubmitIngredient("سوم", 6000L))
 
         val saboteurId = state.round!!.secretSaboteurId!!
-        val wrongIng = state.round!!.ingredients.first { it.authorId != saboteurId }
-        val guesser = state.players.first { it.id != saboteurId && it.id != wrongIng.authorId }
+        for (player in state.players) {
+            val target = state.round!!.ingredients.first { it.authorId != player.id }
+            state = GameReducer.reduce(state, GameAction.CastVote(player.id, target.id, VotePhase.BELIEVED))
+        }
 
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal) // -> LIE
-        state = GameReducer.reduce(state, GameAction.CastVote(guesser.id, wrongIng.id, VotePhase.LIE))
+        for (player in state.players) {
+            val target = state.round!!.ingredients.first { !it.isLie && it.authorId != player.id }
+            state = GameReducer.reduce(state, GameAction.CastVote(player.id, target.id, VotePhase.LIE))
+        }
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal) // -> BEST
+        for (player in state.players) {
+            val target = state.round!!.ingredients.first { it.authorId != player.id }
+            state = GameReducer.reduce(state, GameAction.CastVote(player.id, target.id, VotePhase.BEST))
+        }
         state = GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal) // -> REVEAL
 
         assertFalse(state.round!!.saboteurCaught)
         val sabDelta = state.round!!.scoreDeltas.first { it.playerId == saboteurId }
         assertEquals(2, sabDelta.saboteurBonusOrPenalty)
     }
+
+    @Test
+    fun `vote phase cannot advance until every player has voted`() {
+        val players = listOf(Player("p1", "الف"), Player("p2", "ب"), Player("p3", "پ"))
+        val ingredients = players.mapIndexed { index, player ->
+            Ingredient("i${index + 1}", player.id, "جملهٔ ${index + 1}", isLie = index == 0)
+        }
+        val round = Round(
+            index = 1,
+            seed = 1L,
+            baseRumor = "شایعهٔ اصلی",
+            constraint = Constraint("c1", ConstraintType.MAX_SIX_WORDS, "عنوان", "راهنما", 1),
+            secretSaboteurId = "p1",
+            ingredients = ingredients,
+        )
+        val state = GameState(screen = Screen.VOTE, players = players, round = round)
+
+        assertEquals(state, GameReducer.reduce(state, GameAction.AdvanceVoteOrReveal))
+
+        val oneVote = GameReducer.reduce(
+            state,
+            GameAction.CastVote("p1", "i2", VotePhase.BELIEVED),
+        )
+        assertEquals(oneVote, GameReducer.reduce(oneVote, GameAction.AdvanceVoteOrReveal))
+
+        var allVoted = oneVote
+        allVoted = GameReducer.reduce(allVoted, GameAction.CastVote("p2", "i1", VotePhase.BELIEVED))
+        allVoted = GameReducer.reduce(allVoted, GameAction.CastVote("p3", "i1", VotePhase.BELIEVED))
+        val advanced = GameReducer.reduce(allVoted, GameAction.AdvanceVoteOrReveal)
+        assertEquals(VotePhase.LIE, advanced.round!!.votePhase)
+    }
+
     @Test
     fun `cast vote rejects unknown voters mismatched phases and inactive screens`() {
         val players = listOf(Player("p1", "الف"), Player("p2", "ب"), Player("p3", "پ"))
-        val ingredient = Ingredient(id = "i1", authorId = "p1", text = "ادویه", isLie = true)
+        val ingredient = Ingredient(id = "i1", authorId = "p1", text = "جمله", isLie = true)
         val round = Round(
             index = 0,
             seed = 1L,

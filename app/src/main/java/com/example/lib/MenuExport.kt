@@ -36,10 +36,10 @@ object MenuExport {
         sb.appendLine("💰 قیمت: ${round.menu.price}")
         sb.appendLine("📅 تاریخ سرو: ${round.menu.servedAtPersian}")
         sb.appendLine()
-        sb.appendLine("📜 شایعهٔ پایه:")
+        sb.appendLine("📜 شایعهٔ اصلی:")
         sb.appendLine(round.baseRumor)
         sb.appendLine()
-        sb.appendLine("🧂 ادویه‌های افزوده‌شده:")
+        sb.appendLine("📝 جمله‌هایی که به شایعه اضافه شد:")
         round.ingredients.forEachIndexed { idx, ing ->
             val name = playersById[ing.authorId]?.name ?: "ناشناس"
             val tag = if (ing.isLie) " [دروغِ خرابکار]" else ""
@@ -50,11 +50,11 @@ object MenuExport {
         sb.appendLine("👨‍🍳 سرآشپزها: $chefs")
         val saboteurName = playersById[round.secretSaboteurId]?.name
         if (saboteurName != null) {
-            sb.appendLine("🕵️ ادویه‌گرِ خرابکار: $saboteurName")
+            sb.appendLine("🕵️ خرابکار: $saboteurName")
         }
         val bestWinner = round.ingredients.maxByOrNull { it.votes.best.size }
         if (bestWinner != null && bestWinner.votes.best.isNotEmpty()) {
-            sb.appendLine("⭐ بهترین ادویه: ${playersById[bestWinner.authorId]?.name ?: ""}")
+            sb.appendLine("⭐ بهترین جمله: ${playersById[bestWinner.authorId]?.name ?: ""}")
         }
         return sb.toString().trim()
     }
@@ -215,7 +215,7 @@ object MenuExport {
         canvas.restore()
         y += rumorLayout.height + 46f
 
-        canvas.drawText("اجزا و ادویه‌ها:", cardRight - pad, y, secPaint)
+        canvas.drawText("جمله‌های اضافه‌شده:", cardRight - pad, y, secPaint)
         y += 26f
 
         ingredientLayouts.forEach { layout ->

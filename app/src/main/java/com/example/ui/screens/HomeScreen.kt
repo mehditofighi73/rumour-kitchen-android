@@ -143,7 +143,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "گوشی را بین جمع بچرخانید، به یک شایعهٔ عجیب ادویه بزنید و دروغِ خرابکار را قبل از سرو شدنِ منو لو بدهید!",
+                text = "گوشی را بین جمع بچرخانید؛ هرکس یک جمله به شایعه اضافه می‌کند و خرابکار پنهانی یک جملهٔ ساختگی می‌نویسد. بعد با رأی‌گیری پیدایش کنید!",
                 style = MaterialTheme.typography.bodyLarge,
                 color = WarmMuted,
                 textAlign = TextAlign.Center,

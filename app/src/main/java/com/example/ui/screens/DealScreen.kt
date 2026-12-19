@@ -79,7 +79,6 @@ fun DealScreen(
 
     val currentPlayer = players.getOrNull(round.dealIndex) ?: return
     val isSaboteur = currentPlayer.id == round.secretSaboteurId
-    val isWitness = currentPlayer.id == round.secretWitnessId
 
     // Strict 3-second auto-hide countdown when role is revealed
     var secondsLeft by remember(round.dealIndex, round.dealRoleVisible) { mutableIntStateOf(3) }
@@ -212,8 +211,7 @@ fun DealScreen(
                             RubberStamp(
                                 text = when {
                                     isSaboteur -> RolesData.SABOTEUR_TITLE
-                                    isWitness -> RolesData.WITNESS_TITLE
-                                    else -> "سرآشپزِ عادی"
+                                    else -> "سرآشپز"
                                 },
                                 color = if (isSaboteur) StampCrimson else StampGreen,
                                 rotationDegrees = -3f,
@@ -222,8 +220,7 @@ fun DealScreen(
                             Text(
                                 text = when {
                                     isSaboteur -> RolesData.SABOTEUR_DESC
-                                    isWitness -> RolesData.WITNESS_DESC
-                                    else -> "یک جزئیِ باورپذیر و دقیق به شایعه اضافه کن تا دروغِ خرابکار بهتر به چشم بیاید و تو رأی «باور کردم» یا «بهترین ادویه» بگیری."
+                                    else -> "وقتی نوبتت شد، یک جملهٔ باورپذیر به شایعه اضافه کن. بعد از نوشتن همهٔ جمله‌ها، به جمله‌های دیگران رأی می‌دهید."
                                 },
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = RecipeInk,

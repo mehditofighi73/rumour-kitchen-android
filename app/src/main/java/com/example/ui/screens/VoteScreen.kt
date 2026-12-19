@@ -78,7 +78,8 @@ fun VoteScreen(
         VotePhase.BEST -> 3
     }
     val votedCount = GameReducer.countVotersInPhase(round.ingredients, phase)
-    val allVoted = votedCount >= players.size
+    val allVoted = players.all { GameReducer.hasVotedInPhase(round.ingredients, it.id, phase) }
+    val remainingVoters = players.count { !GameReducer.hasVotedInPhase(round.ingredients, it.id, phase) }
     val accentColor = when (phase) {
         VotePhase.BELIEVED -> HerbMint
         VotePhase.LIE -> ChiliError
@@ -145,7 +146,7 @@ fun VoteScreen(
 
             // Voter selector strip
             Text(
-                text = "نوبتِ رأیِ کیست؟ (برای تغییر نفر بزن):",
+                text = "نوبت رأی با کیست؟ برای انتخاب بازیکن دیگر، نامش را بزن:",
                 style = MaterialTheme.typography.labelMedium,
                 color = WarmMuted,
             )
@@ -204,7 +205,7 @@ fun VoteScreen(
 
             // Ingredient cards to vote on
             Text(
-                text = "«${currentVoter.name}» روی یکی از کارت‌های زیر بزند:",
+                text = "«${currentVoter.name}»، یکی از جمله‌های زیر را انتخاب کن:",
                 style = MaterialTheme.typography.labelLarge,
                 color = accentColor,
             )
@@ -287,7 +288,7 @@ fun VoteScreen(
                         if (isOwn) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "ادویهٔ خودت است؛ نمی‌توانی به آن رأی بدهی.",
+                                text = "این جمله را خودت نوشته‌ای؛ نمی‌توانی به آن رأی بدهی.",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = BurntCopper,
                             )
@@ -306,13 +307,14 @@ fun VoteScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             val nextLabel = when (phase) {
-                VotePhase.BELIEVED -> "مرحلهٔ بعد: کدام دروغ بود؟"
-                VotePhase.LIE -> "مرحلهٔ بعد: بهترین ادویه؟"
-                VotePhase.BEST -> "افشای امتیازها و نقش مخفی!"
+                VotePhase.BELIEVED -> "مرحلهٔ بعد: جملهٔ ساختگی"
+                VotePhase.LIE -> "مرحلهٔ بعد: بهترین جمله"
+                VotePhase.BEST -> "نمایش نتیجه و نقش مخفی"
             }
             PrimaryKitchenButton(
-                text = if (allVoted) nextLabel else "$nextLabel (${FaUtils.toFaNumber(votedCount)}/${FaUtils.toFaNumber(players.size)})",
+                text = if (allVoted) nextLabel else "هنوز ${FaUtils.toFaNumber(remainingVoters)} نفر باید رأی بدهند",
                 icon = Icons.Rounded.HowToVote,
+                enabled = allVoted,
                 onClick = onAdvancePhase,
                 containerColor = if (phase == VotePhase.BEST) BurntCopper else SaffronAmber,
                 testTag = "advance_vote_button",
