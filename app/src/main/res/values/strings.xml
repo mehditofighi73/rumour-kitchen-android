@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">آشپزخانهٔ شایعات</string>
+    <string name="share_menu_title">اشتراک‌گذاری منوی آشپزخانهٔ شایعات</string>
+    <string name="menu_copied">متن منو در کلیپ‌بورد کپی شد!</string>
+    <string name="menu_saved_success">تصویر منو ذخیره شد و آمادهٔ ارسال است.</string>
+    <string name="menu_save_error">خطا در ساخت تصویر منو.</string>
+</resources>
